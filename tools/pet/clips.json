@@ -1,0 +1,33 @@
+{
+  "_doc": "Pet clip list for build.py. src = file name (without .webm) in dsh-pet/assets/webm; window A = crop 352x352 at (144,0), B = 506x352 at (67,0) in the 640x360 source (both centred on x=320, feet at y=329); trim = end second (null = full clip, chosen where the clip has settled back to standing). weight is relative within a role.",
+  "scale": 0.8181818181818182,
+  "crf": 25,
+  "windows": {
+    "A": { "w": 352, "h": 352, "x": 144, "y": 0 },
+    "B": { "w": 506, "h": 352, "x": 67, "y": 0 }
+  },
+  "clips": [
+    { "id": "idle",        "src": "待机呼吸休闲",               "role": "idle",        "weight": 1, "window": "A", "trim": null,  "loop": true  },
+    { "id": "stretch",     "src": "超大伸懒腰",                 "role": "ambient",     "weight": 3, "window": "A", "trim": 9.383, "loop": false },
+    { "id": "yawn",        "src": "哈欠连天",                   "role": "ambient",     "weight": 2, "window": "A", "trim": null,  "loop": false },
+    { "id": "hum",         "src": "悠闲哼歌",                   "role": "ambient",     "weight": 3, "window": "A", "trim": 9.508, "loop": false },
+    { "id": "curtsy",      "src": "女仆屈膝礼仪",               "role": "ambient",     "weight": 3, "window": "A", "trim": 8.758, "loop": false },
+    { "id": "spin",        "src": "小幅度原地360度旋转展示",    "role": "ambient",     "weight": 2, "window": "A", "trim": 9.008, "loop": false },
+    { "id": "tail",        "src": "用鲸鱼尾巴拍打地面",         "role": "ambient",     "weight": 2, "window": "A", "trim": 8.633, "loop": false },
+    { "id": "bubbles",     "src": "鲸鱼吐泡泡特效",             "role": "ambient",     "weight": 2, "window": "B", "trim": 8.925, "loop": false },
+    { "id": "cube",        "src": "原地专心玩魔方",             "role": "ambient",     "weight": 2, "window": "A", "trim": 9.55,  "loop": false },
+    { "id": "code",        "src": "写代码",                     "role": "ambient",     "weight": 2, "window": "A", "trim": null,  "loop": false },
+    { "id": "think",       "src": "工作状态-思考冒泡",          "role": "ambient",     "weight": 2, "window": "A", "trim": 9.675, "loop": false },
+    { "id": "wave",        "src": "点击回应-元气挥手",          "role": "click",       "weight": 3, "window": "A", "trim": 8.883, "loop": false },
+    { "id": "shy",         "src": "点击回应-害羞惊讶",          "role": "click",       "weight": 3, "window": "A", "trim": 9.008, "loop": false },
+    { "id": "happy",       "src": "点击回应-开心跃动",          "role": "click",       "weight": 2, "window": "A", "trim": 8.883, "loop": false },
+    { "id": "giggle",      "src": "点击回应-挠痒咯咯笑",        "role": "click",       "weight": 2, "window": "A", "trim": 9.175, "loop": false },
+    { "id": "pout",        "src": "点击回应-傲娇生气",          "role": "click-many",  "weight": 1, "window": "A", "trim": 9.55,  "loop": false },
+    { "id": "drag",        "src": "被鼠标拖拽悬空反馈",         "role": "drag",        "weight": 1, "window": "A", "trim": 9.633, "loop": true  },
+    { "id": "sleep-start", "src": "睡觉-开始",                  "role": "sleep-start", "weight": 1, "window": "A", "trim": 5.3,   "loop": false },
+    { "id": "sleep-loop",  "src": "睡觉-循环",                  "role": "sleep-loop",  "weight": 1, "window": "A", "trim": null,  "loop": true  },
+    { "id": "sleep-end",   "src": "睡觉-起来",                  "role": "sleep-end",   "weight": 1, "window": "A", "trim": 9.175, "loop": false },
+    { "id": "note",        "src": "轻快记录",                   "role": "note",        "weight": 1, "window": "A", "trim": null,  "loop": false },
+    { "id": "celebrate",   "src": "工作状态-雀跃庆祝",          "role": "celebrate",   "weight": 1, "window": "A", "trim": 8.175, "loop": false }
+  ]
+}

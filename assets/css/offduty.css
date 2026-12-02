@@ -1,0 +1,146 @@
+/* Off duty page: four hobby stickers and a photo wall.
+   The sticker drawings follow tools/STYLE.md ("kira line"); palette tokens --k-* come from site.css. */
+
+/* ------------------------------------------------------------ page layout */
+.od{max-width:60rem;margin:0 auto;padding:2.5rem 1rem 4rem;display:flex;flex-direction:column;gap:2.5rem}
+.od__head{text-align:center}
+.od__title{display:inline-flex;align-items:center;gap:.625rem;font-family:var(--font-serif);font-weight:700;font-size:2.25rem;line-height:2.5rem;color:var(--primary)}
+.od__title .kira{width:1.4rem;height:1.4rem}
+.od__head:hover .kira path{animation:kira-twinkle .9s cubic-bezier(.3,1.4,.5,1)}
+.od__lead{max-width:38rem;margin:.75rem auto 0;color:var(--neutral-600);line-height:1.625;text-wrap:balance}
+.od__hint{margin-top:.5rem;font-size:.8125rem;line-height:1.25rem;color:var(--neutral-500)}
+/* the mascot's nest: under the heading on small screens, in the free corner at its right on wide ones */
+.od__head{position:relative}
+.od__head .nest{margin:1.25rem auto 0}
+@media (min-width:64em){.od__head .nest{position:absolute;right:.75rem;bottom:-1.25rem;margin:0}}
+
+.od__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.od-card{--sticker:5.5rem;position:relative;display:flex;flex-direction:column;align-items:center;gap:.125rem;padding:1.5rem 1rem 1.25rem;text-align:center;
+  background:var(--card);border:1px solid var(--card-border);border-radius:.75rem;box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s}
+.od-card:hover{box-shadow:var(--shadow-md)}
+.od-card.is-on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-md)}
+.od-card__title{margin-top:.875rem;font-size:1.0625rem;line-height:1.5rem;font-weight:600;color:var(--primary)}
+/* rally counter: a badge in the corner, so the card does not change size */
+.od-card__rally{position:absolute;top:.625rem;right:.625rem;padding:.125rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,transparent);
+  font-size:.75rem;line-height:1.125rem;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;animation:od-pop .25s cubic-bezier(.3,1.5,.5,1)}
+@keyframes od-pop{from{transform:scale(.6);opacity:0}}
+
+/* ------------------------------------------------------------ photo wall */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:1rem}
+.gallery:empty{display:none}
+.shot{margin:0}
+.shot[hidden]{display:none}
+.shot a{display:block;aspect-ratio:4/3;border-radius:.75rem;overflow:hidden;background:var(--neutral-100);box-shadow:var(--shadow-sm);cursor:zoom-in;transition:box-shadow .2s,transform .2s}
+.shot a:hover,.shot a:focus-visible{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{margin-top:.5rem;font-size:.8125rem;line-height:1.25rem;color:var(--neutral-600)}
+.gallery__empty{padding:2.25rem 1rem;border:1.5px dashed var(--neutral-300);border-radius:.75rem;text-align:center;font-size:.9375rem;color:var(--neutral-500)}
+.gallery:has(.shot) + .gallery__empty{display:none}
+.gallery__filter{margin:-.25rem 0 1rem;font-size:.8125rem;line-height:1.25rem;color:var(--neutral-500)}
+.gallery__filter button{color:var(--accent-dark);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+
+@media (min-width:40em){
+  .od{padding:3rem 1.5rem 5rem}
+  .od__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .od-card{--sticker:6rem}
+}
+@media (prefers-reduced-motion:reduce){.shot a:hover{transform:none}}
+
+/* ------------------------------------------------------------ the stickers (drawings and their animations) */
+.hobby{display:flex;flex-direction:column;align-items:center;margin:0;padding:0;border:0;border-radius:calc(var(--sticker,56px) / 4);
+  background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hobby:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hobby svg{display:block;width:var(--sticker,56px);height:var(--sticker,56px);max-width:none;overflow:visible;background:var(--k-ice);border-radius:calc(var(--sticker,56px) / 4);
+  fill:none;stroke:var(--k-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* fills */
+.hobby .kc{fill:var(--k-cream)}.hobby .kg{fill:var(--k-gold)}.hobby .ks{fill:var(--k-sky)}.hobby .kb{fill:var(--k-blue)}
+.hobby .kn{fill:var(--k-navy)}.hobby .kk{fill:var(--k-ink)}.hobby .kp{fill:var(--k-blush)}
+.hobby .kira{fill:var(--k-gold);stroke-width:3}.hobby .kirac{fill:var(--k-cream)}
+.hobby .str{stroke:var(--k-blue);stroke-width:1.25}
+.hobby .stm{stroke:var(--k-blue);stroke-width:2}
+.hobby .nd{stroke-width:4.6}.hobby .nd2{stroke:var(--k-cream);stroke-width:1.6}
+.hobby .stk{stroke-width:5}.hobby .stk2{stroke:var(--k-gold);stroke-width:1.8}
+.hobby .glr{stroke:var(--k-cream);stroke-width:2}
+.hobby .trk{stroke:var(--k-navy);stroke-width:2.6}.hobby .bar{stroke:var(--k-gold);stroke-width:2.6}
+
+/* animated parts */
+.hobby [class*=hobby__]{transform-box:fill-box;transform-origin:center}
+.hobby .hobby__racket,.hobby .hobby__fly{transform-box:view-box;transform-origin:0 0}
+.hobby .hobby__bar{transform-origin:left center;transform:scaleX(.35)}
+.hobby .hobby__ant{transform-origin:center bottom}
+.hobby .hobby__lift{transform-origin:right top}
+.hobby .hobby__b1,.hobby .hobby__b2,.hobby .hobby__pop,.hobby .hobby__heart,.hobby .hobby__glow,.hobby .hobby__f1,.hobby .hobby__f2{opacity:0}
+
+/* hover / focus: small idle loop */
+.hobby:is(:hover,:focus-visible) .hobby__tw{animation:hob-tw 1.6s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__racket{animation:hob-sway 1.2s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__fly{animation:hob-bob 1.2s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__pad{animation:hob-rock 1s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__b1{animation:hob-blink 1s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__b2{animation:hob-blink 1s ease-in-out .5s infinite}
+.hobby:is(:hover,:focus-visible) .hobby__steam{animation:hob-drift 1.8s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__steam+.hobby__steam{animation-delay:-.9s}
+.hobby:is(:hover,:focus-visible) .hobby__lift{animation:hob-dip 1.8s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__tv{animation:hob-hop 1.2s ease-in-out infinite}
+.hobby:is(:hover,:focus-visible) .hobby__ant{animation:hob-ant 1.2s ease-in-out infinite}
+
+@keyframes hob-tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(45deg)}}
+@keyframes hob-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes hob-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes hob-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes hob-blink{0%,60%,100%{opacity:0}75%{opacity:1}}
+@keyframes hob-drift{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(1.5px,-2.5px);opacity:.55}}
+@keyframes hob-dip{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes hob-hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-2.5px) scale(1.02,.98)}}
+@keyframes hob-ant{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
+
+/* click: play */
+.hobby.is-play .hobby__racket{animation:hob-swing 1.3s cubic-bezier(.3,1.2,.5,1) both}
+.hobby.is-play .hobby__fly{animation:hob-arc 1.3s ease-in-out both}
+.hobby.is-play .hobby__tw{animation:hob-tw .65s ease-in-out 2}
+@keyframes hob-swing{0%{transform:rotate(0)}18%{transform:rotate(14deg)}34%{transform:rotate(-40deg)}50%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
+@keyframes hob-arc{0%,30%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(10px,-24px) rotate(170deg);animation-timing-function:ease-in}
+  64%{transform:translate(14px,-27px) rotate(250deg)}
+  86%{transform:translate(2px,-1px) rotate(350deg)}
+  92%{transform:translate(0,-3px) rotate(360deg)}100%{transform:translate(0,0) rotate(360deg)}}
+
+.hobby.is-play .hobby__pad{animation:hob-shake 1.4s ease-in-out both}
+.hobby.is-play .hobby__dpad{animation:hob-press 1.4s ease-in-out both}
+.hobby.is-play .hobby__b1{animation:hob-f1 1.4s linear both}
+.hobby.is-play .hobby__b2{animation:hob-f2 1.4s linear both}
+.hobby.is-play .hobby__pop{animation:hob-pop 1.4s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes hob-shake{0%,100%{transform:none}10%,30%,50%{transform:translateY(1px) rotate(-3deg)}20%,40%{transform:translateY(-1px) rotate(3deg)}62%{transform:translateY(-3px) scale(1.06)}75%{transform:none}}
+@keyframes hob-press{0%,6%,18%,100%{transform:none}10%{transform:scale(.8)}}
+@keyframes hob-f1{0%,18%{opacity:0}22%,30%{opacity:1}34%,42%{opacity:0}46%,80%{opacity:1}100%{opacity:0}}
+@keyframes hob-f2{0%,30%{opacity:0}34%,42%{opacity:1}46%,52%{opacity:0}56%,80%{opacity:1}100%{opacity:0}}
+@keyframes hob-pop{0%,55%{opacity:0;transform:translateY(5px) scale(.3)}68%{opacity:1;transform:translateY(0) scale(1.2)}76%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-3px) scale(1)}}
+
+.hobby.is-play .hobby__lift{animation:hob-lift 1.5s cubic-bezier(.3,1.3,.5,1) both}
+.hobby.is-play .hobby__steam{animation:hob-curl 1.5s ease-out both}
+.hobby.is-play .hobby__steam+.hobby__steam{animation-delay:.15s}
+.hobby.is-play .hobby__heart{animation:hob-heart 1.5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes hob-lift{0%,100%{transform:none}35%,70%{transform:translate(2px,-9px) rotate(-6deg)}}
+@keyframes hob-curl{0%{transform:none;opacity:1}50%{transform:translate(-2px,-5px) rotate(-10deg) scale(1.1);opacity:.4}51%{transform:translateY(3px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes hob-heart{0%,35%{opacity:0;transform:translateY(6px) scale(.3)}52%{opacity:1;transform:scale(1.25)}62%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-5px) scale(.9)}}
+
+.hobby.is-play .hobby__glow{animation:hob-flick 1.6s linear both}
+.hobby.is-play .hobby__play{animation:hob-pulse 1.6s cubic-bezier(.3,1.4,.5,1) both}
+.hobby.is-play .hobby__bar{animation:hob-fill 1.6s ease-in-out both}
+.hobby.is-play .hobby__f1{animation:hob-fly1 1.6s ease-out both}
+.hobby.is-play .hobby__f2{animation:hob-fly2 1.6s ease-out both}
+.hobby.is-play .hobby__ant{animation:hob-ant .5s ease-in-out 2}
+@keyframes hob-flick{0%{opacity:0}6%{opacity:.9}10%{opacity:.1}16%{opacity:.8}24%,100%{opacity:0}}
+@keyframes hob-pulse{0%,20%{transform:scale(.6)}36%{transform:scale(1.25)}50%,100%{transform:scale(1)}}
+@keyframes hob-fill{0%,25%{transform:scaleX(.35)}85%,92%{transform:scaleX(1)}100%{transform:scaleX(.35)}}
+@keyframes hob-fly1{0%,20%{opacity:0;transform:translate(8px,8px) scale(.3)}40%{opacity:1;transform:translate(0,0) scale(1.2) rotate(45deg)}75%{opacity:1;transform:translate(-3px,-4px) scale(1) rotate(90deg)}100%{opacity:0;transform:translate(-4px,-6px) scale(.5) rotate(120deg)}}
+@keyframes hob-fly2{0%,30%{opacity:0;transform:translate(-8px,0) scale(.3)}50%{opacity:1;transform:translate(0,0) scale(1.2) rotate(-45deg)}80%{opacity:1;transform:translate(4px,-3px) scale(1) rotate(-90deg)}100%{opacity:0;transform:translate(6px,-5px) scale(.5)}}
+
+@media (prefers-reduced-motion:reduce){
+  .hobby svg *{animation:none!important}
+  .hobby.is-play .hobby__pop,.hobby.is-play .hobby__heart,.hobby.is-play .hobby__f1,.hobby.is-play .hobby__f2{opacity:1}
+  .hobby.is-play .hobby__bar{transform:none}
+}
+/* browsers without color-mix(): the same tint written out */
+@supports not (color:color-mix(in srgb,red,red)){.od-card__rally{background:rgb(212 165 98 / .22)}}

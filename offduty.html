@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fefffe">
+<title>Off duty · Hanwen Liu</title>
+<meta name="description" content="Hanwen Liu, off duty: badminton, video games, good food, and anime.">
+<meta name="author" content="Hanwen Liu">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Off duty · Hanwen Liu">
+<meta property="og:description" content="Badminton, video games, good food, and anime.">
+<meta property="og:url" content="https://hanwenliu6825.github.io/offduty.html">
+<meta property="og:site_name" content="Hanwen Liu">
+<meta property="og:image" content="https://hanwenliu6825.github.io/assets/img/avatar.jpg">
+<meta property="og:image:alt" content="Portrait of Hanwen Liu">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://hanwenliu6825.github.io/offduty.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/offduty.css">
+<script>
+/* apply the saved theme before first paint (system / light / dark) */
+(function () {
+  var s = 'system';
+  try { s = localStorage.getItem('theme') || 'system'; } catch (e) {}
+  var dark = s === 'dark' || (s === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  var r = document.documentElement;
+  r.classList.remove('light', 'dark'); r.classList.add(dark ? 'dark' : 'light');
+  r.setAttribute('data-theme', dark ? 'dark' : 'light'); r.setAttribute('data-theme-setting', s);
+  r.classList.add('js');
+  var bar = document.querySelector('meta[name="theme-color"]'); if (bar) bar.setAttribute('content', dark ? '#0f172a' : '#fefffe');
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#page-offduty">Skip to content</a>
+
+<!-- ============================== NAVIGATION ============================== -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Hanwen Liu</a>
+    <div class="nav__right">
+      <div class="nav__links" id="nav-links">
+        <a class="nav__page" href="index.html">Home</a>
+        <a class="nav__page is-current" href="offduty.html" aria-current="page">Off duty</a>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme: system. Click to change.">
+        <svg class="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+      </button>
+      <button class="icon-btn nav__menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page page--offduty" id="page-offduty">
+  <div class="od">
+
+    <header class="od__head">
+      <h1 class="od__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Off duty</h1>
+      <p class="od__lead">Away from research: badminton, <span class="nw">video games</span> (<span class="nw">League of Legends</span>, <span class="nw">Arknights: Endfield</span>, and <span class="nw">AAA titles</span>), <span class="nw">good food</span>, and anime.</p>
+      <p class="od__hint">Poke a sticker.</p>
+      <!-- The mascot's nest: her bed. She stands on its cushion; pick her up and she hops back when you let go.
+           The bed is a picture (assets/pet/bed-tan.webp), set in site.css; write "nest--red" for the other one. -->
+      <div class="nest nest--tan" data-pet-nest>
+        <div id="pet" class="pet" data-base="assets/pet/" data-page="offduty"></div>
+      </div>
+    </header>
+
+    <ul class="od__grid">
+      <li class="od-card" data-card="badminton">
+        <button class="hobby" type="button" data-hobby="badminton" aria-label="Badminton: play the little animation">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
+        <g transform="translate(17 51) rotate(36)"><g class="hobby__racket">
+          <rect class="kn" x="-2.6" y="-12" width="5.2" height="12" rx="2.6"/>
+          <rect class="kg" x="-3.2" y="-15" width="6.4" height="3.4" rx="1.5" stroke-width="1.75"/>
+          <path d="M0-15v-6.5"/>
+          <ellipse class="kc" cx="0" cy="-33" rx="9" ry="11.5"/>
+          <path class="str" d="M-4.5-41.5v17M0-43v20M4.5-41.5v17M-6.6-38h13.2M-7.6-33h15.2M-6.6-28h13.2"/>
+        </g></g>
+        <g transform="translate(14 19)"><g class="hobby__fly"><g transform="rotate(-35)">
+          <path class="kc" d="M-4 3-7.5-8.5Q0-11 7.5-8.5L4 3Z"/>
+          <path class="str" d="M-1.4 2.6-2.4-9.4M1.4 2.6 2.4-9.4"/>
+          <path class="kg" d="M-4.6 3A4.6 4.6 0 0 0 4.6 3Z"/>
+        </g></g></g>
+        <g transform="translate(46 45) scale(.5)"><path class="kira hobby__tw" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+      </svg>
+    </button>
+        <h2 class="od-card__title">Badminton</h2>
+        <p class="od-card__rally" data-rally hidden></p>
+      </li>
+      <li class="od-card" data-card="games">
+        <button class="hobby" type="button" data-hobby="games" aria-label="Video games: play the little animation">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
+        <g class="hobby__pad">
+          <path class="ks" d="M16 19h24c7 0 11 6 11 13 0 6.5-3 11.5-7 11.5S38 39 35 37H21c-3 2-5 6.5-9 6.5S5 38.5 5 32c0-7 4-13 11-13Z"/>
+          <path class="kn hobby__dpad" stroke-width="1.75" d="M14.5 25h5v3.5H23v5h-3.5V37h-5v-3.5H11v-5h3.5Z"/>
+          <path stroke-width="1.75" d="M25 24.5h2M29 24.5h2"/>
+          <circle class="kg" cx="43.5" cy="27.5" r="3.4"/><circle class="kc hobby__b1" cx="43.5" cy="27.5" r="3.4"/>
+          <circle class="kc" cx="37.5" cy="33" r="3.4"/><circle class="kg hobby__b2" cx="37.5" cy="33" r="3.4"/>
+        </g>
+        <g transform="translate(47 9)"><g class="hobby__pop"><path stroke-width="2.6" d="M0-5.5v5"/><circle class="kk" stroke="none" cx="0" cy="4" r="1.6"/></g></g>
+        <g transform="translate(10 11) scale(.5)"><path class="kira hobby__tw" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+      </svg>
+    </button>
+        <h2 class="od-card__title">Video games</h2>
+      </li>
+      <li class="od-card" data-card="food">
+        <button class="hobby" type="button" data-hobby="food" aria-label="Good food: play the little animation">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
+        <path class="hobby__steam stm" d="M17 23c-3-3 3-5 0-8.5s3-5 0-8.5"/>
+        <path class="hobby__steam stm" d="M24 22c-3-3 3-5 0-8"/>
+        <rect class="kn" x="20" y="46" width="16" height="4.5" rx="2"/>
+        <ellipse class="kc" cx="28" cy="31" rx="20" ry="4.5"/>
+        <g class="hobby__lift">
+          <path class="nd" d="M29.5 19.5q-3 4 0 8t0 8 0 8M32 20.5q3 4 0 8t0 8 0 8"/>
+          <path class="nd2" d="M29.5 19.5q-3 4 0 8t0 8 0 8M32 20.5q3 4 0 8t0 8 0 8"/>
+          <path class="stk" d="M50.5 7 32 20.5M47 3.5 29.5 19"/>
+          <path class="stk2" d="M50.5 7 32 20.5M47 3.5 29.5 19"/>
+        </g>
+        <path class="kb" d="M8 31a20 4.5 0 0 0 40 0c0 11-8.5 18-20 18S8 42 8 31Z"/>
+        <path class="kn" stroke="none" d="M44.6 39c-2.6 5-8.6 8.6-16.6 9 9-1.6 13.6-5 16.6-9Z"/>
+        <g transform="translate(15 38) scale(.45)"><path class="kira kirac" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+        <g transform="translate(9 17) scale(.5)"><path class="kira hobby__tw" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+        <g transform="translate(43 20)"><path class="kp hobby__heart" stroke-width="1.75" d="M0 4.5C-6 0-5.5-4.5-2.8-4.5-1.4-4.5-.4-3.4 0-2.4.4-3.4 1.4-4.5 2.8-4.5 5.5-4.5 6 0 0 4.5Z"/></g>
+      </svg>
+    </button>
+        <h2 class="od-card__title">Good food</h2>
+      </li>
+      <li class="od-card" data-card="anime">
+        <button class="hobby" type="button" data-hobby="anime" aria-label="Anime: play the little animation">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
+        <g class="hobby__tv">
+          <g class="hobby__ant"><path d="M24 16.5 19 8M32 16.5 38 9"/><circle class="kc" cx="19" cy="8" r="2.3"/><circle class="kc" cx="38" cy="9" r="2.3"/></g>
+          <path d="M15 48.5l-2 2.5M41 48.5l2 2.5"/>
+          <rect class="kn" x="6" y="16" width="44" height="33" rx="9"/>
+          <rect class="ks" x="11" y="21" width="34" height="23" rx="5"/>
+          <rect class="kc hobby__glow" stroke="none" x="12" y="22" width="32" height="21" rx="4"/>
+          <path class="glr" d="M15 27.5l3.5-3.5"/>
+          <path class="kg hobby__play" stroke-width="1.75" d="M25 26.5 33 31l-8 4.5Z"/>
+          <path class="trk" d="M15.5 39.5h25"/>
+          <path class="bar hobby__bar" d="M15.5 39.5h25"/>
+        </g>
+        <g transform="translate(5 14) scale(.45)"><path class="kira kirac hobby__f1" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+        <g transform="translate(50 30) scale(.45)"><path class="kira hobby__f2" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+        <g transform="translate(47 10) scale(.5)"><path class="kira hobby__tw" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></g>
+      </svg>
+    </button>
+        <h2 class="od-card__title">Anime</h2>
+      </li>
+    </ul>
+
+    <section class="od__photos" aria-labelledby="photos-title">
+      <h2 class="section__title" id="photos-title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Photos</h2>
+
+      <!-- ===================== HOW TO ADD A PHOTO =====================
+           1. Put the image file in assets/photos/ (JPG or WebP, about 1600 px on the long side is plenty).
+           2. Copy the block below into the <div class="gallery"> and edit the three texts.
+              data-hobby is one of: badminton, games, food, anime (or leave it out).
+              Once a hobby has photos, its sticker above also works as a filter.
+
+           <figure class="shot" data-hobby="food">
+             <a href="assets/photos/FILE.jpg" data-zoom data-caption="Caption shown under the enlarged photo">
+               <img src="assets/photos/FILE.jpg" alt="What the photo shows" loading="lazy">
+             </a>
+             <figcaption>Short caption</figcaption>
+           </figure>
+           ================================================================ -->
+      <div class="gallery" id="gallery"></div>
+      <p class="gallery__empty" id="gallery-empty">Photos coming soon.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>Last updated: December 2026</p>
+    <p>Design based on <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer">PRISM</a></p>
+  </div>
+  <p class="footer__credit">Mascot: a community fan design of a whale-girl for DeepSeek, not an official DeepSeek character. Based on the character Mingyue by Bilibili user <a href="https://space.bilibili.com/4456176" target="_blank" rel="noopener noreferrer">Shangshan Wuxing</a>, maid version by Bilibili user <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">ZipZipPipe</a>; licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> <span class="nw">(non-commercial).</span> Animations from <a href="https://github.com/PC2005-cloud/dsh-pet" target="_blank" rel="noopener noreferrer">PC2005-cloud/dsh-pet</a>, cropped and re-encoded here under the same terms.</p>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/pet.js" defer></script>
+<script src="assets/js/offduty.js" defer></script>
+</body>
+</html>

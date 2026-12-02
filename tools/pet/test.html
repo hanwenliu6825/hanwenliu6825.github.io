@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="light js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet test page</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  body{padding:2rem;font-family:system-ui,sans-serif}
+  .controls{display:flex;flex-wrap:wrap;gap:.5rem;max-width:44rem}
+  .controls button{padding:.35rem .7rem;border:1px solid #cbd5e1;border-radius:.5rem;background:var(--card);color:var(--foreground);cursor:pointer}
+  p{max-width:44rem;color:var(--neutral-600)}
+</style>
+</head>
+<body>
+<h1>Mascot — standalone test</h1>
+<p>Flags: <code>?petdebug=1</code> (short timers, <code>window.__pet</code>), <code>&amp;petsleep=5</code> (sleep after 5 s idle),
+<code>&amp;petnight=1</code> (start asleep), <code>&amp;petnogl=1</code> (simulate WebGL failure).</p>
+<div class="controls">
+  <button onclick="SitePet.say('Hello from the API!', 3000)">say()</button>
+  <button onclick="SitePet.play('ambient')">play('ambient')</button>
+  <button onclick="SitePet.play('click')">play('click')</button>
+  <button onclick="SitePet.play('bubbles')">play('bubbles')</button>
+  <button onclick="SitePet.play('sleep')">play('sleep')</button>
+  <button onclick="SitePet.play('wake')">play('wake')</button>
+  <button onclick="document.dispatchEvent(new CustomEvent('site:copied-bibtex'))">copied BibTeX</button>
+  <button onclick="var h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')">toggle dark</button>
+</div>
+<!-- The mascot's nest: her bed. She stands on its cushion; pick her up and she hops back when you let go.
+     The bed is a picture (assets/pet/bed-tan.webp), set in site.css; write "nest--red" for the other one. -->
+<div class="nest nest--tan" data-pet-nest>
+  <div id="pet" class="pet" data-base="../../assets/pet/"></div>
+</div>
+<p style="margin-top:2rem;font-size:.75rem">Mascot: a community fan design of a whale-girl for DeepSeek, not an official DeepSeek character; CC BY-NC-SA 4.0 (non-commercial). Authors and sources: <a href="../../assets/pet/CREDITS.md">assets/pet/CREDITS.md</a>.</p>
+<script src="../../assets/js/pet.js" defer></script>
+</body>
+</html>

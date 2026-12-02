@@ -1,0 +1,11 @@
+# macOS / editor leftovers
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# never publish these, even if they get copied in here by accident
+CV*.pdf
+CV*.docx
+*.docx

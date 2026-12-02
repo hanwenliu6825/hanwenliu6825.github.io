@@ -1,0 +1,497 @@
+/* Hanwen Liu — personal homepage.
+   The look follows the PRISM academic template (https://github.com/xyjoey/PRISM, MIT):
+   deep navy + gold, Georgia bold headings, Inter for text. Written as plain CSS, no build step. */
+
+@font-face{font-family:"Inter";src:url("../fonts/inter-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-semibold.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+/* used only where Georgia is not installed (Android, Linux) */
+@font-face{font-family:"Gelasio";src:url("../fonts/gelasio.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root,.light{
+  --background:#fefffe; --foreground:#0f172a;
+  --primary:#1e293b; --primary-light:#334155; --primary-dark:#0f172a;
+  --accent:#d4a562; --accent-light:#e4b976; --accent-dark:#b8914d;
+  /* the gold of links and other gold text. On white, #d4a562 has a contrast of 2.2:1; set #966520 here (5:1) to
+     meet the usual accessibility guideline of 4.5:1. The dark theme keeps its own, lighter gold. */
+  --accent-text:var(--accent);
+  --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0; --neutral-300:#cbd5e1; --neutral-400:#94a3b8;
+  --neutral-500:#64748b; --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b; --neutral-900:#0f172a;
+  --card:#ffffff; --card-border:var(--neutral-200);
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:Georgia,"Gelasio","Times New Roman",serif;
+  --font-mono:"SF Mono",Monaco,"Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);
+  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1);
+  --shadow-lg:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1);
+  --shadow-xl:0 20px 25px -5px rgb(0 0 0 / .1),0 8px 10px -6px rgb(0 0 0 / .1);
+  --nav-h:4rem;
+  /* one width for the bar at the top, the page under it and the footer */
+  --frame:80rem;
+  /* "kira line" sticker palette, taken from the mascot (see tools/STYLE.md) */
+  --k-ink:#1f2a5c; --k-navy:#2f3f8f; --k-blue:#4f7be0; --k-sky:#a9cdff; --k-ice:#eaf3ff; --k-cream:#fff8ea; --k-gold:#e7b55c; --k-blush:#ffb3c1;
+  color-scheme:light;
+}
+.dark{
+  --background:#0f172a; --foreground:#f8fafc;
+  --accent-text:var(--accent);
+  --primary:#f8fafc; --primary-light:#e2e8f0; --primary-dark:#cbd5e1;
+  --accent:#e4b976; --accent-light:#f0c674; --accent-dark:#d4a562;
+  --neutral-50:#0f172a; --neutral-100:#1e293b; --neutral-200:#334155; --neutral-300:#475569; --neutral-400:#64748b;
+  --neutral-500:#94a3b8; --neutral-600:#cbd5e1; --neutral-700:#e2e8f0; --neutral-800:#1e293b; --neutral-900:#0f172a;
+  --card:#1e293b; --card-border:rgb(148 163 184 / .24);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:1rem;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+/* text that must stay on one line (a person's name, a venue, "Co-Design") */
+.nw{white-space:nowrap}
+p,li{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+
+/* ------------------------------------------------------------ navigation */
+.skip{position:fixed;left:.75rem;top:-4rem;z-index:60;padding:.5rem .875rem;border-radius:.5rem;background:var(--primary);color:var(--background);font-weight:500;box-shadow:var(--shadow-lg)}
+.skip:focus{top:.75rem}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .3s ease-out,box-shadow .3s ease-out,border-color .3s ease-out;border-bottom:1px solid transparent}
+.nav.is-scrolled{background:color-mix(in srgb,var(--background) 80%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  border-bottom-color:color-mix(in srgb,var(--neutral-200) 50%,transparent);box-shadow:var(--shadow-lg)}
+.nav__inner{max-width:var(--frame);margin:0 auto;padding:0 1rem;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+.nav__brand{font-family:var(--font-serif);font-weight:700;font-size:1.25rem;line-height:1.75rem;color:var(--primary);transition:color .2s}
+.nav__brand:hover{color:var(--accent)}
+.nav__right{display:flex;align-items:center;gap:.75rem}
+.nav__links{display:flex;align-items:baseline;gap:.25rem}
+.nav__links a{padding:.5rem .75rem;border-radius:.5rem;font-size:.875rem;line-height:1.25rem;font-weight:500;color:var(--neutral-600);transition:color .15s,background-color .15s}
+.nav__links a:hover{color:var(--primary);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.nav__links a.is-active,.nav__links a.is-current{color:var(--primary);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* section links live in the phone menu; on wide screens the sidebar index does this job */
+.nav__sections{display:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.5rem;border:1px solid var(--card-border);
+  background:var(--background);color:var(--neutral-600);transition:color .2s,background-color .2s}
+.dark .icon-btn{background:var(--neutral-800)}
+.icon-btn:hover{color:var(--primary);background:var(--neutral-100)}
+.icon-btn svg{width:1rem;height:1rem}
+#theme-toggle svg{display:none}
+/* Without scripts (the class "js" is set by the first script of each page): the theme button, the mascot's bed,
+   the BibTeX buttons and the "Poke a sticker" hint would do nothing, so they are left out. The phone menu is
+   handled in the small-screen block below. */
+html:not(.js) #theme-toggle,html:not(.js) .nest,html:not(.js) [data-bib],html:not(.js) .od__hint{display:none}
+html:not(.js) .hobby{pointer-events:none}                 /* the Off duty stickers stay as pictures */
+html[data-theme-setting="system"] #theme-toggle .i-system,
+html[data-theme-setting="light"] #theme-toggle .i-light,
+html[data-theme-setting="dark"] #theme-toggle .i-dark{display:block}
+.nav__menu{display:none;border-color:transparent;background:transparent}
+.nav__menu svg{width:1.5rem;height:1.5rem}
+
+/* ------------------------------------------------------------ layout */
+.page{min-height:100vh;padding-top:var(--nav-h);overflow-x:clip}
+.layout{max-width:var(--frame);margin:0 auto;padding:2rem 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+/* --t is the type scale of the right column: 1 here, a little more on wide windows (see the 80em block below).
+   Every text size in this column is multiplied by it, so the lines keep their length in characters. */
+.content{--t:1;min-width:0;display:flex;flex-direction:column;gap:2rem;font-size:calc(1rem * var(--t))}
+.section{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
+.section__title{display:flex;align-items:center;gap:.5rem;font-family:var(--font-serif);font-weight:700;font-size:calc(1.5rem * var(--t,1));line-height:calc(2rem * var(--t,1));color:var(--primary);margin-bottom:1rem}
+/* the site's signature mark: a little four-point sparkle */
+.kira{flex:none;width:calc(1.05rem * var(--t,1));height:calc(1.05rem * var(--t,1));overflow:visible}
+.kira path{fill:var(--k-gold);stroke:var(--k-ink);stroke-width:1.6;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+.dark .kira path{stroke:none}
+.section:hover .section__title .kira path,.profile__photo:hover .kira path{animation:kira-twinkle .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kira-twinkle{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.45) rotate(45deg)}100%{transform:scale(1) rotate(90deg)}}
+.section__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;margin-bottom:1rem}
+.section__head .section__title{margin-bottom:0}
+.section__more{font-size:calc(.875rem * var(--t,1));line-height:calc(1.25rem * var(--t,1));font-weight:500;color:var(--accent-text);border-radius:.25rem;white-space:nowrap;transition:color .2s,background-color .2s}
+.section__more:hover{color:var(--accent-dark);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.section__note{font-size:calc(.75rem * var(--t,1));line-height:calc(1rem * var(--t,1));color:var(--neutral-500);margin:-.5rem 0 1rem}
+
+/* ------------------------------------------------------------ profile */
+.profile__photo{position:relative;width:16rem;height:16rem;margin:0 auto 1.5rem}
+.profile__photo picture{display:block;width:100%;height:100%;border-radius:1rem;overflow:hidden;box-shadow:var(--shadow-lg);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .2s}
+.profile__photo:hover picture{transform:scale(1.04) rotate(-1.5deg);box-shadow:var(--shadow-xl)}
+.profile__photo img{width:100%;height:100%;object-fit:cover}
+.profile__kira{position:absolute;top:-.55rem;right:-.6rem;width:1.9rem;height:1.9rem;transform:rotate(12deg)}
+.profile__name{text-align:center;font-family:var(--font-serif);font-weight:700;font-size:1.875rem;line-height:2.25rem;color:var(--primary);margin-bottom:.5rem}
+.profile__title{text-align:center;font-size:1.125rem;line-height:1.75rem;font-weight:500;color:var(--accent-text);margin-bottom:.25rem}
+.profile__inst{text-align:center;color:var(--neutral-600);margin-bottom:1.25rem}
+/* the torch of NYU's logo, set before the university's name like a small initial */
+.torch{display:inline-block;width:1.25em;height:1.25em;margin-right:.375em;vertical-align:-.28em}
+
+/* profile links: each service's own icon (Font Awesome Free), in its own colour */
+.links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;margin-bottom:1.25rem}
+.links li{display:flex;justify-content:center}
+.link{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;padding:.5rem 0 .375rem;border-radius:.625rem;
+  font-size:.6875rem;line-height:1rem;font-weight:500;color:var(--neutral-600);transition:color .15s,background-color .15s}
+.dark .link{color:var(--neutral-500)}
+.link svg{width:1.625rem;height:1.625rem;color:var(--ico,var(--primary-light));transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.link:hover,.link[aria-expanded="true"]{color:var(--primary);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.link:hover svg,.link:focus-visible svg,.link[aria-expanded="true"] svg{transform:translateY(-2px) scale(1.08)}
+.link--scholar{--ico:#4285f4}
+.link--github{--ico:#181717}
+.link--linkedin{--ico:#0a66c2}
+.link--orcid{--ico:#a6ce39}
+.dark .link--github{--ico:#f0f6fc}
+.dark .link--linkedin{--ico:#4a9cf0}
+.tip-wrap{position:relative}
+.tip{position:absolute;left:50%;bottom:calc(100% + .5rem);transform:translateX(-30%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:.375rem;
+  white-space:nowrap;background:#1e293b;color:#fff;padding:.625rem .875rem;border-radius:.5rem;font-size:.875rem;line-height:1.25rem;font-weight:500;box-shadow:var(--shadow-lg)}
+.tip::after{content:"";position:absolute;top:100%;left:30%;transform:translateX(-50%);border:4px solid transparent;border-top-color:#1e293b}
+.tip__action{display:inline-flex;align-items:center;background:var(--accent);color:#0f172a;padding:.25rem .75rem;border-radius:.375rem;font-size:.75rem;line-height:1rem;font-weight:500;transition:background-color .2s}
+.tip__action:hover{background:var(--accent-dark)}
+
+/* under the profile links: the index of the page (wide screens) and, below it, the mascot's nest */
+.side-row{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+/* index of the page (wide screens). The gold sparkle rides the rail to the section in view. */
+.toc{display:none;position:relative}
+.toc ul{display:flex;flex-direction:column;border-left:2px solid var(--neutral-200)}
+.toc a{display:block;padding:.3125rem 1.5rem .3125rem 1.25rem;font-size:.9375rem;line-height:1.375rem;font-weight:500;color:var(--neutral-500);transition:color .15s}
+.toc a:hover{color:var(--primary)}
+.toc a.is-active{color:var(--primary);font-weight:600}
+.toc__mark{position:absolute;left:1px;top:0;display:flex;align-items:center;justify-content:center;width:1.25rem;height:1.25rem;margin-left:-.625rem;
+  border-radius:50%;background:var(--background);transform:translateY(var(--toc-y,.375rem));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.toc__mark .kira{width:.95rem;height:.95rem}
+
+/* a block that has slid completely under the glass nav fades out, so it does not smear through it */
+.profile__sticky > *{transition:opacity .18s ease}
+.profile__sticky > .is-tucked{opacity:0}
+
+/* ------------------------------------------------------------ about / prose */
+/* the paragraphs keep one measure (about 94 characters a line) however wide the column is */
+.prose{max-width:44.3125em;color:var(--neutral-700);line-height:1.625}
+.dark .prose{color:var(--neutral-600)}
+.prose p{margin-bottom:1rem}
+.prose p:last-child{margin-bottom:0}
+/* the box is as wide as its longer sentence; each of its two sentences starts a line of its own */
+.callout{display:inline-flex;flex-direction:column;padding:.5rem .875rem;border-radius:.5rem;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--primary);font-weight:500}
+/* where a sentence needs two lines (phones), they are of about equal length */
+.callout > span{text-wrap:balance}
+.prose a,.card a{color:var(--accent-text);font-weight:500;border-radius:.25rem;transition:background-color .2s,box-shadow .2s}
+.prose a:hover,.card a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:var(--shadow-sm)}
+.prose strong{font-weight:600;color:var(--primary)}
+.prose a,.prose strong{white-space:nowrap}
+
+/* ------------------------------------------------------------ news: a small timeline, one line per item */
+.news{position:relative;display:flex;flex-direction:column;gap:.75rem;padding-left:1.375rem}
+.news::before{content:"";position:absolute;left:4px;top:calc(.75rem * var(--t,1));bottom:calc(.75rem * var(--t,1));width:1px;background:var(--neutral-300)}
+.news li{position:relative;display:flex;align-items:baseline;gap:.75rem}
+.news li::before{content:"";position:absolute;left:-1.375rem;top:calc(.5rem * var(--t,1));width:9px;height:9px;border-radius:50%;background:var(--background);
+  border:1.5px solid var(--accent);transition:background-color .2s,transform .2s}
+.news li:hover::before{background:var(--accent);transform:scale(1.25)}
+.news__date{flex:none;width:calc(4.75rem * var(--t,1));font-size:calc(.875rem * var(--t,1));line-height:calc(1.5rem * var(--t,1));font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.news p{font-size:calc(.9375rem * var(--t,1));line-height:calc(1.5rem * var(--t,1));color:var(--neutral-700)}
+.dark .news p{color:var(--neutral-600)}
+.news strong{font-weight:700;color:var(--primary)}
+/* the two emoji after "See you in Sydney!": the visitor's own colour emoji, upright and unstyled */
+.emoji{margin-left:.3em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400;letter-spacing:.12em}
+/* a paper's short name: italic and underlined, in the colour of the line (it links to the paper's card) */
+.news a{font-style:italic;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;transition:color .15s}
+.news a:hover{color:var(--accent-dark)}
+.dark .news a:hover{color:var(--accent)}
+
+/* ------------------------------------------------------------ publications: a figure from the paper, title, authors, venue */
+.pubs{display:flex;flex-direction:column;gap:1rem}
+.pub{display:flex;align-items:center;gap:1.25rem;background:var(--card);padding:1rem 1.25rem 1rem 1rem;border-radius:.75rem;box-shadow:var(--shadow-sm);border:1px solid var(--card-border);transition:box-shadow .2s;scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
+.pub:hover{box-shadow:var(--shadow-md)}
+/* an open BibTeX box makes the card tall: the figure then stays at the top instead of floating mid-card */
+.pub:has(.bib:not([hidden])){align-items:flex-start}
+.pub:target{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow-md)}
+/* paper figures are drawn on white, so the tile stays white in dark mode too.
+   The tile has a fixed width and takes its height from the image, so every preview fills it. */
+.pub__fig{flex:none;display:block;width:calc(14rem * var(--t,1));padding:.25rem;border-radius:.5rem;background:#fff;
+  border:1px solid var(--neutral-200);overflow:hidden;cursor:zoom-in;transition:border-color .2s,box-shadow .2s}
+.dark .pub__fig{border-color:transparent}
+.pub__fig img{display:block;width:100%;height:auto;transition:transform .3s ease}
+.pub__fig:hover,.pub__fig:focus-visible{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.pub__fig:hover img{transform:scale(1.05)}
+.pub__body{flex:1;min-width:0}
+.pub__title{font-size:calc(1.0625rem * var(--t,1));line-height:1.3;font-weight:600;color:var(--primary);margin-bottom:.4rem}
+.pub__title a{transition:color .15s}
+.pub__title a:hover{color:var(--accent-dark)}
+.pub__authors{font-size:calc(.875rem * var(--t,1));line-height:calc(1.25rem * var(--t,1));color:var(--neutral-600);margin-bottom:.7rem}
+.dark .pub__authors{color:var(--neutral-500)}
+.pub__authors a{transition:color .15s}
+.pub__authors a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.pub__authors .me{font-weight:600;color:var(--accent-text)}
+.pub__authors sup,.section__note sup{font-size:.75em;line-height:0}
+.pub__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.venue{display:inline-flex;align-items:center;padding:.25rem .625rem;border-radius:.375rem;font-size:calc(.8125rem * var(--t,1));line-height:calc(1rem * var(--t,1));font-weight:700;color:var(--primary);
+  background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.dark .venue{color:#f8e3bb;background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.chip{display:inline-flex;align-items:center;padding:.25rem .625rem;border-radius:.375rem;font-size:calc(.75rem * var(--t,1));line-height:calc(1rem * var(--t,1));font-weight:500;
+  background:var(--neutral-100);color:var(--neutral-700);transition:color .15s,background-color .15s}
+.dark .chip{background:var(--neutral-800);color:var(--neutral-600);box-shadow:inset 0 0 0 1px var(--card-border)}
+.chip:hover,.chip[aria-expanded="true"]{background:var(--accent);color:#fff}
+.bib{position:relative;margin-top:.875rem;background:var(--neutral-50);border:1px solid var(--neutral-200);border-radius:.5rem;padding:1rem}
+.bib pre{margin:0;font-family:var(--font-mono);font-size:calc(.75rem * var(--t,1));line-height:1.5;color:var(--neutral-600);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+.dark .bib pre{color:var(--neutral-500)}
+.bib__copy{position:absolute;top:.5rem;right:.5rem;padding:.25rem .5rem;border-radius:.375rem;background:var(--card);border:1px solid var(--neutral-200);
+  font-size:calc(.75rem * var(--t,1));line-height:calc(1rem * var(--t,1));font-weight:500;color:var(--neutral-500);box-shadow:var(--shadow-sm);transition:color .15s}
+.bib__copy:hover{color:var(--accent)}
+
+/* ------------------------------------------------------------ enlarged figure / photo */
+.lightbox{border:0;padding:0;margin:auto;background:transparent;color:#e2e8f0;max-width:none;max-height:none;overflow:visible}
+.lightbox::backdrop{background:rgb(15 23 42 / .84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lightbox__inner{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.lightbox img{max-width:min(92vw,78rem);max-height:82vh;width:auto;height:auto;background:#fff;border-radius:.5rem;box-shadow:var(--shadow-xl)}
+.lightbox__cap{max-width:44rem;font-size:.875rem;line-height:1.25rem;text-align:center}
+.lightbox__close{position:fixed;top:1rem;right:1rem;display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:999px;
+  background:rgb(255 255 255 / .14);color:#fff;font-size:1.5rem;line-height:1;transition:background-color .15s}
+.lightbox__close:hover{background:rgb(255 255 255 / .26)}
+
+/* ------------------------------------------------------------ cards (experience / honors / service) */
+.cards{display:grid;gap:1rem}
+.card{background:var(--card);padding:1rem;border-radius:.75rem;box-shadow:var(--shadow-sm);border:1px solid var(--card-border);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:scale(1.01);box-shadow:var(--shadow-lg)}
+/* A card with the institution's logo at its left. The logos are the official files (assets/logos/), shown unaltered
+   and each within a box of one size; on the dark theme they stand on a white plate, as they are drawn for light
+   backgrounds. UCLA's file is its white wordmark, shown on a UCLA Blue box as on ucla.edu. */
+.card--org{display:grid;grid-template-columns:6rem minmax(0,1fr);column-gap:1rem;align-items:center}
+.org{display:flex;align-items:center;justify-content:center;width:6rem;height:3rem}
+.org img{display:block;width:auto;height:auto;max-width:100%;max-height:100%}
+/* the NYU mark is heavy and stays at 89 px, which makes it 30 px tall, the smallest size NYU allows; the lighter
+   Shanghai AI Laboratory and Sun Yat-sen marks fill the box (this rule has to come after the one above: same
+   weight, the later one wins) */
+.org--nyu img{max-width:5.5625rem}
+.org--ucla{width:5.3125rem;height:2.5rem;margin-left:.34375rem;padding:.625rem .8125rem;background:#2774ae}
+.dark .org:not(.org--ucla) img{border-radius:.125rem;background:#fff;box-shadow:0 0 0 .375rem #fff}
+.card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.5rem}
+.card__top:last-child{margin-bottom:0}
+.card h3{font-size:calc(1.125rem * var(--t,1));line-height:calc(1.75rem * var(--t,1));font-weight:600;color:var(--primary)}
+.card__date{flex:none;font-size:calc(.875rem * var(--t,1));line-height:calc(1.25rem * var(--t,1));font-weight:500;color:var(--neutral-600);background:var(--neutral-100);padding:.25rem .5rem;border-radius:.25rem;white-space:nowrap}
+.dark .card__date{background:rgb(148 163 184 / .14)}
+.card__sub{font-size:calc(.875rem * var(--t,1));line-height:calc(1.25rem * var(--t,1));font-weight:500;color:var(--accent-text);margin-bottom:.75rem}
+.card__sub:last-child{margin-bottom:0}
+.card__sub--parts .sep{white-space:pre}
+.card__text{font-size:calc(.875rem * var(--t,1));line-height:1.625;color:var(--neutral-600)}
+.card__text + .card__text{margin-top:.375rem}
+/* short list inside a card (honors under the B.E. degree) */
+.card__list{display:flex;flex-direction:column;gap:.3125rem;font-size:calc(.875rem * var(--t,1));line-height:calc(1.375rem * var(--t,1));color:var(--neutral-600)}
+.card__list li{position:relative;padding-left:1rem}
+.card__list li::before{content:"";position:absolute;left:.125rem;top:calc(.5625rem * var(--t,1));width:.3125rem;height:.3125rem;border-radius:50%;background:var(--accent)}
+.dark .card__text{color:var(--neutral-500)}
+
+/* ------------------------------------------------------------ simple lists (honors, service) */
+.list{display:flex;flex-direction:column;border-top:1px solid var(--card-border)}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.75rem .125rem;border-bottom:1px solid var(--card-border)}
+.list__main{font-weight:600;color:var(--primary)}
+.list__meta{flex:none;max-width:55%;text-align:right;font-size:calc(.875rem * var(--t,1));line-height:calc(1.25rem * var(--t,1));color:var(--neutral-500)}
+
+/* ------------------------------------------------------------ footer */
+.footer{border-top:1px solid color-mix(in srgb,var(--neutral-200) 50%,transparent);background:color-mix(in srgb,var(--neutral-50) 50%,transparent)}
+.footer__inner{max-width:var(--frame);margin:0 auto;padding:1.5rem 1rem .5rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.5rem;
+  font-size:.75rem;line-height:1rem;color:var(--neutral-500)}
+.footer a{text-decoration:underline;text-underline-offset:2px}
+.footer a:hover{color:var(--accent-dark)}
+.footer__credit{max-width:var(--frame);margin:0 auto;padding:0 1rem 1.5rem;font-size:.6875rem;line-height:1.5;color:var(--neutral-500);text-align:center}
+
+/* ------------------------------------------------------------ 404 page */
+.nf{max-width:32rem;margin:0 auto;padding:4.5rem 1rem 5rem;display:flex;flex-direction:column;align-items:center;gap:.875rem;text-align:center}
+.nf__title{display:inline-flex;align-items:center;gap:.625rem;font-family:var(--font-serif);font-weight:700;font-size:2.25rem;line-height:2.5rem;color:var(--primary)}
+.nf__title .kira{width:1.4rem;height:1.4rem}
+.nf__lead{color:var(--neutral-600)}
+.nf__home{display:inline-block;padding:.5rem 1rem;border-radius:.5rem;background:var(--primary);color:var(--background);font-weight:500;transition:transform .2s,box-shadow .2s}
+.nf__home:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.nf .nest{margin-top:3.25rem}
+
+/* ------------------------------------------------------------ mascot and her nest */
+/* The nest is the mascot's own bed: in the free space under the index on wide screens (beside the index when the
+   window is too short for that), under the profile links on small ones. She stands on its cushion; pick her up and
+   carry her anywhere, let go and she hops back.
+   --nest is her size. The bed is a picture, placed so that her feet land on the cushion: --bed-w is its width and
+   --bed-x / --bed-y its left and top edge, all in units of her size; --bed-r is the picture's height / width.
+   .nest--tan and .nest--red choose the picture. */
+.nest{--nest:6.25rem;--bed-w:1.4;--bed-r:.7542;--bed-x:-.1766;--bed-y:.3005;position:relative;flex:none;
+  width:calc(var(--nest) * var(--bed-w));height:calc(var(--nest) * (var(--bed-y) + var(--bed-w) * var(--bed-r)))}
+.nest::before,.nest::after{content:"";position:absolute;pointer-events:none}
+.nest::before{left:5%;right:3%;bottom:calc(var(--nest) * -.05);height:calc(var(--nest) * var(--bed-w) * var(--bed-r) * .5);border-radius:50%;
+  background:radial-gradient(closest-side,rgb(15 23 42 / .26),rgb(15 23 42 / .1) 62%,transparent)}
+.nest::after{left:0;top:calc(var(--nest) * var(--bed-y));width:100%;height:calc(var(--nest) * var(--bed-w) * var(--bed-r));background:center/100% 100% no-repeat}
+.nest--tan::after{background-image:url("../pet/bed-tan.webp")}
+.nest--red{--bed-w:1.45;--bed-r:.6197;--bed-x:-.1391;--bed-y:.3769}
+.nest--red::after{background-image:url("../pet/bed-red.webp")}
+.pet{position:absolute;left:calc(var(--nest) * var(--bed-x) * -1);top:0;width:var(--nest);z-index:40;user-select:none;-webkit-user-select:none;touch-action:pan-y;
+  transform:translate(var(--pet-x,0px),var(--pet-y,0px))}
+/* her shadow on the cushion; it goes when she is picked up */
+.pet::before{content:"";position:absolute;left:25%;top:88%;width:48%;height:12%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgb(74 46 18 / .36),rgb(74 46 18 / .13) 64%,transparent);transition:opacity .2s}
+.pet.is-dragging::before{opacity:0}
+.pet__stage{position:relative;aspect-ratio:1/1;cursor:grab;background:center/contain no-repeat}
+@supports not (aspect-ratio:1/1){.pet__stage{height:var(--nest)}}
+.pet.is-dragging{z-index:42}
+.pet.is-dragging .pet__stage{cursor:grabbing}
+.pet__stage:focus-visible{outline-offset:-2px}
+.dark .pet__stage{filter:drop-shadow(0 0 1px rgb(255 255 255 / .6))}
+.pet__stage video{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The bubble opens just over her head, centred on her (--bubble-c: the share of its own width it is moved by),
+   and wide enough for a line of hers; on small screens it opens beside her instead (--bubble-beside: 1). pet.js
+   reads the two values and keeps the bubble readable while she is carried about: --bubble-dx / --bubble-dy shift
+   it into the window, .is-under puts it under her when there is no room below the top bar, and .is-left (small
+   screens) puts it on her left. The little tail stays over her. */
+.pet__bubble{--bubble-c:.5;--bubble-beside:0;position:absolute;right:50%;bottom:calc(100% - var(--nest) * .1);width:max-content;max-width:min(17.5rem,calc(100vw - 2rem));padding:.5rem .75rem;border-radius:.75rem;
+  background:var(--card);color:var(--neutral-700);border:1px solid var(--card-border);box-shadow:var(--shadow-lg);
+  font-size:.8125rem;line-height:1.35;font-weight:500;text-align:left;text-wrap:balance;
+  translate:calc(var(--bubble-c) * 100% + var(--bubble-dx,0px)) var(--bubble-dy,0px);transform-origin:50% 100%;animation:pet-pop .25s cubic-bezier(.2,1.3,.4,1)}
+.pet__bubble::after{content:"";position:absolute;left:50%;bottom:-.3125rem;width:.5625rem;height:.5625rem;margin-left:-.28125rem;background:inherit;
+  border-right:1px solid var(--card-border);border-bottom:1px solid var(--card-border);border-bottom-right-radius:.125rem;rotate:45deg;translate:calc(var(--bubble-dx,0px) * -1) 0}
+.pet__bubble.is-under{bottom:auto;top:calc(100% + var(--nest) * .04);transform-origin:50% 0}
+.pet__bubble.is-under::after{bottom:auto;top:-.3125rem;rotate:225deg}
+/* The note by her bed (home page only): whose she is, and that she answers to a poke. Under the bed by default,
+   with a small arrow up to it; beside the bed, with a longer arrow, where the nest sits under the index.
+   It shows once pet.js has put her on the bed. */
+.nest__note{position:absolute;left:1.375rem;top:calc(100% + .25rem);margin:0;font-size:.8125rem;line-height:1.25rem;color:var(--neutral-500);white-space:nowrap;pointer-events:none}
+.pet:empty + .nest__note{display:none}
+.nest__arrow{position:absolute;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.nest__arrow--up{right:calc(100% + .1875rem);bottom:.3125rem;width:1rem;height:1.125rem}
+.nest__arrow--side{display:none}
+.side-row .nest{margin-bottom:1.5rem}
+@keyframes pet-pop{from{transform:scale(.6);opacity:0}}
+
+/* ------------------------------------------------------------ responsive */
+/* Breakpoints are in em, so they follow the visitor's default font size like the rem-based layout does:
+   40em = 640px, 64em = 1024px, 23.75em = 380px, 22.5em = 360px at the usual 16px. */
+@media (min-width:40em){
+  .nav__inner{padding:0 1.5rem}
+  .layout{padding:2rem 1.5rem}
+  .footer__inner{flex-direction:row;padding:1.5rem 1.5rem .5rem}
+}
+@media (min-width:64em){
+  :root{--nav-h:5rem}
+  .nav__inner{padding:0 2rem}
+  .nav__brand{font-size:1.5rem;line-height:2rem}
+  .layout{padding:2rem;gap:3rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .content{grid-column:span 2}
+  /* the photo gives way on short windows so that name, links and index always fit under it. The number in each
+     --photo formula (here and in the two "wide and tall" blocks below) is the height of everything else in the
+     column plus the bar above it and about 24 px of air under it. */
+  .profile__sticky{position:sticky;top:var(--side-top,calc(var(--nav-h) + 1.5rem));--photo:clamp(10rem,calc(100vh - 34.6875rem),16rem)}
+  .profile__photo{width:var(--photo);height:var(--photo)}
+  .toc{display:block;width:max-content}
+  /* a short window has no free space under the index: the nest sits beside it, tucked a little under the index's
+     empty right edge (and wraps under it if the column is narrow), and her bubble is narrow and starts at her
+     left side, so that it stays clear of the index (two lines at most: a third would reach the links above) */
+  .side-row{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.75rem}
+  /* the bottom margin is the room of the note under the bed, whose line then sits level with the index's last line */
+  .side-row .nest{margin-left:-1rem;margin-bottom:1.8125rem}
+  .side-row .pet__bubble{--bubble-c:0;right:auto;left:-.25rem;max-width:11rem}
+  .side-row .pet__bubble::after{left:calc(var(--nest) * .5 + .25rem)}
+  /* the column is its own layer, so that the mascot stays above the page when she is carried out of it */
+  .profile__sticky{z-index:1}
+  .footer__inner{padding:1.5rem 2rem .5rem}
+}
+/* The page is at its full width from here on: the right column's text goes up one step (16 px to 17 px, and the
+   rest with it) so that the wider column keeps lines of the same length in characters. The left column stays as it
+   is: it has to fit the window's height. Delete this block to keep every size as on narrower windows. */
+@media (min-width:80em){
+  .content{--t:1.0625}
+}
+/* the side column is at its narrowest here: the institution, with its torch, stays on one line (a second line would not
+   fit above the nest), so its text is a little smaller, in two steps */
+@media (min-width:64em) and (max-width:70.999em){
+  .profile__inst{font-size:.9375rem}
+}
+@media (min-width:64em) and (max-width:66.999em){
+  .profile__inst{font-size:.875rem}
+}
+/* wide and tall: the nest takes the free space under the index, and the photo gives way a little if needed */
+@media (min-width:64em) and (min-height:58em){
+  .side-row{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:2.25rem}
+  /* the note stands at the bed's right; bed and note are centred together (the margin is the note's room) */
+  .side-row .nest{margin:0 6rem 0 0}
+  .nest__note{left:calc(100% + .625rem);top:62%}
+  .nest__note span{display:block}
+  .nest__arrow--up{display:none}
+  .nest__arrow--side{display:block;left:-.5rem;bottom:calc(100% + .125rem);width:2.875rem;height:2.5rem}
+  .side-row .pet__bubble{--bubble-c:.5;right:50%;left:auto;max-width:min(17.5rem,calc(100vw - 2rem))}
+  .side-row .pet__bubble::after{left:50%}
+  .nest{--nest:7rem}
+  .profile__sticky{--photo:clamp(12rem,calc(100vh - 46.3125rem),16rem)}
+}
+/* wide and tall, full-width page: the column has room on both sides of the bed, so the bed keeps to the column's axis */
+@media (min-width:80em) and (min-height:58em){
+  /* her bubble is beside her here (see below), so the bed can sit closer to the index, which leaves room under it */
+  .side-row{gap:1.5rem}
+  .profile__sticky{--photo:clamp(12.5rem,calc(100vh - 45.5625rem),16rem)}
+  .side-row .nest{margin-right:0}
+  /* the note stands at the bed's left, its arrow turned to match */
+  .nest__note{left:auto;right:calc(100% + .625rem);text-align:right}
+  .nest__arrow--side{left:auto;right:-.5rem;transform:scaleX(-1)}
+  /* her bubble opens at her upper right, in the free space beside the index, not between the index and her head */
+  .side-row .pet__bubble{--bubble-c:0;--bubble-beside:1;right:auto;left:83%;bottom:calc(100% - var(--nest) * .24);max-width:11rem;border-radius:.75rem .75rem .75rem .25rem;transform-origin:0 100%}
+  .side-row .pet__bubble.is-left{left:auto;right:83%;border-radius:.75rem .75rem .25rem .75rem;transform-origin:100% 100%}
+  .side-row .pet__bubble::after{display:none}
+}
+@media (max-width:63.999em){
+  .nav__menu{display:inline-flex}
+  .profile__sticky{max-width:22rem;margin:0 auto}
+  .nav__links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:.25rem;padding:.5rem .5rem .75rem;
+    background:var(--background);border-bottom:1px solid color-mix(in srgb,var(--neutral-200) 50%,transparent);box-shadow:var(--shadow-lg)}
+  .nav__links.is-open{display:flex}
+  .nav__links a{font-size:1rem;line-height:1.5rem}
+  .nav__sections{display:flex;flex-direction:column;gap:.25rem;padding-bottom:.5rem;margin-bottom:.25rem;border-bottom:1px solid var(--neutral-200)}
+  /* without scripts there is no menu to open: the two page links stay in the bar */
+  html:not(.js) .nav__menu,html:not(.js) .nav__sections{display:none}
+  html:not(.js) .nav__links{display:flex;position:static;flex-direction:row;align-items:baseline;gap:.25rem;padding:0;background:none;border:0;box-shadow:none}
+  html:not(.js) .nav__links a{font-size:.875rem;line-height:1.25rem}
+  .card__top{flex-direction:column;gap:.375rem}
+  .list li{flex-direction:column;gap:.125rem}
+  .list__meta{max-width:none;text-align:left}
+  /* small screens: the bubble opens beside her instead of over the links */
+  .pet__bubble{--bubble-c:0;--bubble-beside:1;right:auto;left:86%;bottom:auto;top:-4%;max-width:min(9.5rem,calc(50vw - 2.625rem));border-radius:.75rem .75rem .75rem .25rem;transform-origin:0 100%}
+  .pet__bubble.is-left{left:auto;right:86%;border-radius:.75rem .75rem .25rem .75rem;transform-origin:100% 100%}
+  .pet__bubble::after{display:none}
+}
+@media (max-width:39.999em){
+  /* phones: the logo goes above the title, so that the lines keep the card's full width */
+  .card--org{display:block}
+  .org{justify-content:flex-start;height:2.5rem;margin:0 0 .75rem}
+  .org--ucla{margin-left:0}
+  .pub{flex-direction:column;align-items:stretch;gap:.875rem;padding:1rem 1.125rem}
+  .pub__fig{width:100%}
+  .news li{gap:.5rem}
+  .news__date{width:4.5rem}
+  /* a two-part sub-line: two lines without the dot */
+  .card__sub--parts > span{display:block}
+  .card__sub--parts .sep{display:none}
+}
+/* phones: the e-mail tip starts at the left edge of its link instead of reaching out to the left of it (the links
+   sit close to the edge of the window here); its little arrow stays under the icon, i.e. under the middle of the
+   link (five links and four gaps of .25rem share the column: the window less 2rem, at most 22rem) */
+@media (max-width:25.999em){
+  .tip{left:0;transform:none}
+  .tip::after{left:min(calc((100vw - 3rem) / 10),2.1rem)}
+}
+/* narrow phones: a whole phrase may break (the names inside it stay whole), and each news date sits above its text,
+   which leaves the full width for the line */
+@media (max-width:23.749em){
+  .nw--soft{white-space:normal}
+  .news li{flex-direction:column;gap:0}
+  .news__date{width:auto}
+}
+/* the narrowest phones: a long name may break too, because it cannot fit on one line */
+@media (max-width:22.499em){.nw--long{white-space:normal}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .profile__photo:hover picture,.card:hover,.link:hover svg,.pub__fig:hover img{transform:none}
+}
+/* Browsers without color-mix() (Safari before 16.2) drop those tints; here they are written out. */
+@supports not (color:color-mix(in srgb,red,red)){
+  .nav.is-scrolled{background:rgb(254 255 254 / .8);border-bottom-color:rgb(226 232 240 / .5)}
+  .dark .nav.is-scrolled{background:rgb(15 23 42 / .8);border-bottom-color:rgb(51 65 85 / .5)}
+  .nav__links a.is-active,.nav__links a.is-current,.callout{background:rgb(212 165 98 / .12)}
+  .dark .nav__links a.is-active,.dark .nav__links a.is-current,.dark .callout{background:rgb(228 185 118 / .12)}
+  .venue{background:rgb(212 165 98 / .24)}
+  .dark .venue{background:rgb(228 185 118 / .2)}
+  .footer{border-top-color:rgb(226 232 240 / .5);background:rgb(248 250 252 / .5)}
+  .dark .footer{border-top-color:rgb(51 65 85 / .5);background:rgb(15 23 42 / .5)}
+}
+/* On paper: no bar, no mascot, no index; the UCLA mark keeps its blue box. (A page in the dark theme is switched
+   to the light one for printing by site.js.) */
+@media print{.nav,.nest,.toc,.footer__credit,.skip{display:none}.page{padding-top:0}.org--ucla{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fefffe">
+<title>Hanwen Liu</title>
+<meta name="description" content="Hanwen Liu is a first-year Ph.D. student in Computer Science at NYU Courant, advised by Prof. Qiaoyu Tan in the DIR Lab, working on LLMs &amp; MLLMs, agents, and AI for Science.">
+<meta name="author" content="Hanwen Liu">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hanwen Liu">
+<meta property="og:description" content="First-year Ph.D. student in Computer Science at NYU Courant.">
+<meta property="og:url" content="https://hanwenliu6825.github.io/">
+<meta property="og:site_name" content="Hanwen Liu">
+<meta property="og:image" content="https://hanwenliu6825.github.io/assets/img/avatar.jpg">
+<meta property="og:image:alt" content="Portrait of Hanwen Liu">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://hanwenliu6825.github.io/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hanwen Liu","url":"https://hanwenliu6825.github.io/","image":"https://hanwenliu6825.github.io/assets/img/avatar.jpg","jobTitle":"Ph.D. Student","affiliation":{"@type":"CollegeOrUniversity","name":"Courant Institute of Mathematical Sciences, New York University","url":"https://cs.nyu.edu/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sun Yat-sen University","url":"https://www.sysu.edu.cn/sysuen/index.htm"},"knowsAbout":["LLMs & MLLMs","Agents","AI for Science"],"sameAs":["https://scholar.google.com/citations?user=_SAmo6UAAAAJ&hl=en","https://github.com/hanwenliu6825","https://www.linkedin.com/in/hw-liu/","https://orcid.org/0009-0008-9674-7729"]}</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+/* apply the saved theme before first paint (system / light / dark) */
+(function () {
+  var s = 'system';
+  try { s = localStorage.getItem('theme') || 'system'; } catch (e) {}
+  var dark = s === 'dark' || (s === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  var r = document.documentElement;
+  r.classList.remove('light', 'dark'); r.classList.add(dark ? 'dark' : 'light');
+  r.setAttribute('data-theme', dark ? 'dark' : 'light'); r.setAttribute('data-theme-setting', s);
+  r.classList.add('js');
+  var bar = document.querySelector('meta[name="theme-color"]'); if (bar) bar.setAttribute('content', dark ? '#0f172a' : '#fefffe');
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#page-home">Skip to content</a>
+
+<!-- ============================== NAVIGATION ============================== -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Hanwen Liu</a>
+    <div class="nav__right">
+      <div class="nav__links" id="nav-links">
+        <!-- section links: shown in the phone menu only; on wide screens the sidebar index does this job -->
+        <div class="nav__sections" data-spy>
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#service">Service</a>
+        </div>
+        <a class="nav__page is-current" href="index.html" aria-current="page">Home</a>
+        <a class="nav__page" href="offduty.html">Off duty</a>
+      </div>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme: system. Click to change.">
+        <svg class="i-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg>
+      </button>
+      <button class="icon-btn nav__menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="page-home">
+  <div class="layout">
+
+    <!-- ============================== PROFILE (left column) ============================== -->
+    <aside class="profile" aria-label="Profile">
+      <div class="profile__sticky">
+        <div class="profile__photo">
+          <picture>
+            <source srcset="assets/img/avatar.webp" type="image/webp">
+            <img src="assets/img/avatar.jpg" width="256" height="256" alt="Hanwen Liu">
+          </picture>
+          <svg class="kira profile__kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>
+        </div>
+        <h1 class="profile__name">Hanwen Liu</h1>
+        <p class="profile__title">Ph.D. Student</p>
+        <p class="profile__inst">Courant Institute, <span class="nw"><img class="torch" src="assets/logos/nyu-torch.png" alt="" width="96" height="96" decoding="async">New York University</span></p>
+
+        <!-- profile links. Icons: Font Awesome Free (see assets/icons/LICENSE-FontAwesome.txt) -->
+        <ul class="links">
+          <li class="tip-wrap">
+            <a class="link link--email" href="mailto:hl6825@nyu.edu" id="email-btn">
+              <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>
+              <span>Email</span>
+            </a>
+            <span class="tip" id="email-tip" hidden>
+              <span class="tip__text">hl6825 (at) nyu.edu</span>
+              <a class="tip__action" href="mailto:hl6825@nyu.edu">Send email</a>
+            </span>
+          </li>
+          <li><a class="link link--scholar" href="https://scholar.google.com/citations?user=_SAmo6UAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M390.9 298.5s0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64-.1 82.5-66.9 149.4-149.4 149.4S106.7 445.1 106.7 362.7c0-22.9 5.2-44.6 14.4-64 1.7-3.6 3.6-7.2 5.6-10.7 4.4-7.6 9.4-14.7 15-21.3 27.4-32.6 68.5-53.3 114.4-53.3 33.6 0 64.6 11.1 89.6 29.9 9.1 6.9 17.4 14.7 24.8 23.5 5.6 6.6 10.6 13.8 15 21.3 2 3.4 3.8 7 5.5 10.5l-.1-.1zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4l-94.7-77 256-202.7 256 202.7-94.7 77.1 0-.1z"/></svg>
+            <span>Scholar</span></a></li>
+          <li><a class="link link--github" href="https://github.com/hanwenliu6825" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>
+            <span>GitHub</span></a></li>
+          <li><a class="link link--linkedin" href="https://www.linkedin.com/in/hw-liu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>
+            <span>LinkedIn</span></a></li>
+          <li><a class="link link--orcid" href="https://orcid.org/0009-0008-9674-7729" target="_blank" rel="noopener noreferrer" aria-label="ORCID">
+            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M294.7 188.2l-45.9 0 0 153.8 47.5 0c67.6 0 83.1-51.3 83.1-76.9 0-41.6-26.5-76.9-84.7-76.9zM256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM175.2 368.8l-29.8 0 0-207.5 29.8 0 0 207.5zM160.3 98.5a19.6 19.6 0 1 1 0 39.2 19.6 19.6 0 1 1 0-39.2zM300 369l-81 0 0-207.7 80.6 0c76.7 0 110.4 54.8 110.4 103.9 0 53.3-41.7 103.9-110 103.9z"/></svg>
+            <span>ORCID</span></a></li>
+        </ul>
+
+        <div class="side-row">
+          <!-- index of this page; the sparkle moves to the section in view -->
+          <nav class="toc" aria-label="On this page">
+            <span class="toc__mark" aria-hidden="true"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg></span>
+            <ul data-spy>
+              <li><a href="#about">About</a></li>
+              <li><a href="#news">News</a></li>
+              <li><a href="#publications">Publications</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#service">Service</a></li>
+            </ul>
+          </nav>
+          <!-- The mascot's nest: her bed. She stands on its cushion; pick her up and she hops back when you let go.
+               The bed is a picture (assets/pet/bed-tan.webp), set in site.css; write "nest--red" for the other one. -->
+          <div class="nest nest--tan" data-pet-nest>
+            <div id="pet" class="pet" data-base="assets/pet/"></div>
+            <!-- the note by her bed: the first arrow is used when the note is under the bed, the second when it is beside it -->
+            <p class="nest__note"><svg class="nest__arrow nest__arrow--up" viewBox="0 0 16 18" aria-hidden="true"><path d="M15 14C8 14.5 5 11 5 2.5M2 6l3-3.5L8 6"/></svg><svg class="nest__arrow nest__arrow--side" viewBox="0 0 46 40" aria-hidden="true"><path d="M42 37C40 20 28 8 5 13M12.1 15.3 5 13l5.6-5"/></svg><span>My pet whale.</span> <span>Poke her!</span></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================== CONTENT (right column) ============================== -->
+    <div class="content">
+
+      <section id="about" class="section">
+        <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>About</h2>
+        <div class="prose">
+          <p>I am a first-year <span class="nw">Ph.D. student</span> in <span class="nw">Computer Science</span> at <a href="https://cs.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Courant</a>, advised by <a href="https://qiaoyu-tan.github.io" target="_blank" rel="noopener noreferrer">Prof. Qiaoyu Tan</a> in the <a href="https://qiaoyu-tan.github.io/people.html" target="_blank" rel="noopener noreferrer">DIR Lab</a>. My research focuses on <strong>LLMs &amp; MLLMs</strong>, <strong>Agents</strong>, and <strong>AI for Science</strong>. Recently, <span class="nw">I have</span> been working on <span class="nw">image/video generation.</span> <span class="nw">I am</span> especially interested in <strong>agentic video generation</strong>, where an LLM directs an explicit, editable <span class="nw">3D scene</span> through <span class="nw">tool calls,</span> with diffusion serving as the <span class="nw">neural shader.</span></p>
+          <p>Previously, I received my B.E. in <span class="nw">Electronic Information</span> <span class="nw">Science and Technology</span> from <a href="https://www.sysu.edu.cn/sysuen/index.htm" target="_blank" rel="noopener noreferrer">Sun Yat-sen University</a>, where I did undergraduate research with <a href="https://sece.sysu.edu.cn/szll/js/rztx/1364565.htm" target="_blank" rel="noopener noreferrer">Prof. Jingjing Liu</a> <span class="nw">at <a href="https://sysujjlab.github.io" target="_blank" rel="noopener noreferrer">JJ's Lab</a>.</span> <span class="nw">I was</span> also fortunate to be mentored by <a href="https://scholar.google.com/citations?user=Kx912p0AAAAJ" target="_blank" rel="noopener noreferrer">Researcher Jiaxuan Lu</a> <span class="nw nw--long">at <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">Shanghai AI Laboratory</a></span> and to work under the guidance of <a href="https://www.ee.ucla.edu/danijela-cabric/" target="_blank" rel="noopener noreferrer">Prof. Danijela Čabrić</a> <span class="nw nw--long">at the <a href="https://cores.ee.ucla.edu/?title=Main_Page" target="_blank" rel="noopener noreferrer">CORES Lab</a>, <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a>.</span></p>
+          <p class="callout"><span>I am seeking a Summer&nbsp;2027 research internship.</span> <span>Feel free to drop me an email for discussions or collaborations!</span></p>
+        </div>
+      </section>
+
+      <section id="news" class="section">
+        <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>News</h2>
+        <ul class="news">
+          <li><span class="news__date">[09/2026]</span><p>One paper accepted to <strong class="nw">NeurIPS 2026</strong>: <a class="nw" href="#dagent" title="DAGent: Evaluate-then-Grow Planning for Deep Research Agents">DAGent</a>. <span class="nw">See you in Sydney!<span class="emoji" aria-hidden="true">🦘🏖️</span></span></p></li>
+          <li><span class="news__date">[09/2026]</span><p>Started my Ph.D. at <strong class="nw">NYU Courant</strong>. Grateful to everyone who helped me <span class="nw">get here.</span></p></li>
+          <li><span class="news__date">[06/2026]</span><p>Received my B.E. in <span class="nw">Electronic Information</span> <span class="nw">Science and Technology</span> from <strong class="nw">Sun Yat-sen University</strong>.</p></li>
+          <li><span class="news__date">[01/2026]</span><p>One paper accepted to <strong class="nw">Frontiers in Neuroscience</strong>: <a class="nw" href="#msgm" title="MSGM: A Multi-Scale Spatiotemporal Graph Mamba for EEG Emotion Recognition">MSGM</a>.</p></li>
+          <li><span class="news__date">[10/2025]</span><p>One paper accepted to <strong class="nw nw--long">IEEE Internet of Things Journal</strong>: <a class="nw" href="#hydra" title="HyDRA: A Hybrid Dual-Mode Network for Closed- and Open-Set RFFI with Optimized VMD">HyDRA</a>.</p></li>
+          <li><span class="news__date">[05/2025]</span><p>One paper accepted to <strong class="nw">ICCCAS 2025</strong>: <a class="nw" href="#cmos" title="A Feature-Extraction CMOS Image Sensor: Co-Design of On-Chip Processing and Programmable ±3-Bit 3×3 Convolution Circuits">FE-CIS</a>.</p></li>
+          <li><span class="news__date">[07/2024]</span><p>One paper accepted to <strong class="nw">ICPICS 2024</strong>: <a class="nw" href="#microwave" title="A Non-Invasive Microwave Impurities Detection System Based on Supervised Descent Method">MW-SDM</a>.</p></li>
+        </ul>
+      </section>
+
+      <section id="publications" class="section">
+        <div class="section__head">
+          <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Publications</h2>
+          <a class="section__more" href="https://scholar.google.com/citations?user=_SAmo6UAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar →</a>
+        </div>
+        <p class="section__note"><sup>*</sup> Equal contribution</p>
+        <div class="pubs">
+          <article class="pub" id="dagent">
+            <a class="pub__fig" href="assets/pubs/dagent.webp" data-zoom data-caption="From the paper: overview of DAGent (Figure 2)." aria-label="Enlarge the figure: Overview figure of DAGent">
+              <img src="assets/pubs/dagent-thumb.webp" width="800" height="499" loading="lazy" decoding="async" alt="Overview figure of DAGent">
+            </a>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://arxiv.org/abs/2609.39154" target="_blank" rel="noopener noreferrer">DAGent: <span class="nw">Evaluate-then-Grow</span> Planning for Deep Research Agents</a></h3>
+              <p class="pub__authors"><span class="nw"><span class="me">Hanwen Liu</span>,</span> <span class="nw"><a href="https://sunyuanfu.github.io" target="_blank" rel="noopener noreferrer">Yuanfu Sun</a>,</span> <span class="nw"><a href="https://qiaoyu-tan.github.io" target="_blank" rel="noopener noreferrer">Qiaoyu Tan</a></span></p>
+              <div class="pub__meta">
+                <span class="venue">NeurIPS 2026</span>
+                <a class="chip" href="https://arxiv.org/abs/2609.39154" target="_blank" rel="noopener noreferrer">arXiv</a>
+                <a class="chip" href="https://github.com/hanwenliu6825/DAGent" target="_blank" rel="noopener noreferrer">Code</a>
+                <button class="chip" type="button" data-bib="bib-dagent" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-dagent" hidden>
+                <button class="bib__copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre>@inproceedings{liu2026dagent,
+  title     = {{DAGent}: Evaluate-then-Grow Planning for Deep Research Agents},
+  author    = {Liu, Hanwen and Sun, Yuanfu and Tan, Qiaoyu},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2609.39154}
+}</pre>
+              </div>
+            </div>
+          </article>
+          <article class="pub" id="msgm">
+            <a class="pub__fig" href="assets/pubs/msgm.webp" data-zoom data-caption="From the paper: the framework of MSGM (Figure 1), temporal multi-scale feature extraction (Figure 2), the division of 62- and 32-channel EEG into regions (Figure 3), and three ways of dividing 62 channels into regions (Figure 5)." aria-label="Enlarge the figure: MSGM: framework, temporal multi-scale feature extraction, and the division of EEG channels into regions">
+              <img src="assets/pubs/msgm-thumb.webp" width="800" height="529" loading="lazy" decoding="async" alt="MSGM: framework, temporal multi-scale feature extraction, and the division of EEG channels into regions">
+            </a>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://doi.org/10.3389/fnins.2026.1665145" target="_blank" rel="noopener noreferrer">MSGM: A <span class="nw">Multi-Scale</span> Spatiotemporal Graph Mamba for EEG Emotion Recognition</a></h3>
+              <p class="pub__authors"><span class="nw"><span class="me">Hanwen Liu</span><sup>*</sup>,</span> <span class="nw">Yifeng Gong<sup>*</sup>,</span> <span class="nw">Zuwei Yan<sup>*</sup>,</span> <span class="nw">Zeheng Zhuang<sup>*</sup>,</span> <span class="nw"><a href="https://scholar.google.com/citations?user=Kx912p0AAAAJ" target="_blank" rel="noopener noreferrer">Jiaxuan Lu</a></span></p>
+              <div class="pub__meta">
+                <span class="venue">Frontiers in Neuroscience 2026</span>
+                <a class="chip" href="https://doi.org/10.3389/fnins.2026.1665145" target="_blank" rel="noopener noreferrer">DOI</a>
+                <a class="chip" href="https://github.com/hanwenliu6825/MSGM" target="_blank" rel="noopener noreferrer">Code</a>
+                <button class="chip" type="button" data-bib="bib-msgm" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-msgm" hidden>
+                <button class="bib__copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre>@article{liu2026msgm,
+  title   = {{MSGM}: A Multi-Scale Spatiotemporal Graph {Mamba} for {EEG} Emotion Recognition},
+  author  = {Liu, Hanwen and Gong, Yifeng and Yan, Zuwei and Zhuang, Zeheng and Lu, Jiaxuan},
+  journal = {Frontiers in Neuroscience},
+  volume  = {20},
+  pages   = {1665145},
+  year    = {2026},
+  doi     = {10.3389/fnins.2026.1665145}
+}</pre>
+              </div>
+            </div>
+          </article>
+          <article class="pub" id="hydra">
+            <a class="pub__fig" href="assets/pubs/hydra.webp" data-zoom data-caption="From the paper: the framework of HyDRA (Fig. 1) and the open-set RFFI framework (Fig. 3, turned sideways)." aria-label="Enlarge the figure: HyDRA: framework of the model and of open-set RFFI">
+              <img src="assets/pubs/hydra-thumb.webp" width="800" height="671" loading="lazy" decoding="async" alt="HyDRA: framework of the model and of open-set RFFI">
+            </a>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://doi.org/10.1109/JIOT.2025.3621243" target="_blank" rel="noopener noreferrer">HyDRA: A Hybrid <span class="nw">Dual-Mode</span> Network for <span class="nw">Closed- and Open-Set</span> RFFI with Optimized VMD</a></h3>
+              <p class="pub__authors"><span class="nw"><span class="me">Hanwen Liu</span><sup>*</sup>,</span> <span class="nw">Yuhe Huang<sup>*</sup>,</span> <span class="nw">Yifeng Gong<sup>*</sup>,</span> <span class="nw">Yanjie Zhai<sup>*</sup>,</span> <span class="nw"><a href="https://scholar.google.com/citations?user=Kx912p0AAAAJ" target="_blank" rel="noopener noreferrer">Jiaxuan Lu</a></span></p>
+              <div class="pub__meta">
+                <span class="venue">IEEE Internet of Things Journal 2025</span>
+                <a class="chip" href="https://doi.org/10.1109/JIOT.2025.3621243" target="_blank" rel="noopener noreferrer">DOI</a>
+                <a class="chip" href="https://github.com/Crazy-Bull/HyDRA" target="_blank" rel="noopener noreferrer">Code</a>
+                <button class="chip" type="button" data-bib="bib-hydra" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-hydra" hidden>
+                <button class="bib__copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre>@article{liu2025hydra,
+  title   = {{HyDRA}: A Hybrid Dual-Mode Network for Closed- and Open-Set {RFFI} with Optimized {VMD}},
+  author  = {Liu, Hanwen and Huang, Yuhe and Gong, Yifeng and Zhai, Yanjie and Lu, Jiaxuan},
+  journal = {IEEE Internet of Things Journal},
+  volume  = {12},
+  number  = {24},
+  pages   = {53828--53841},
+  year    = {2025},
+  doi     = {10.1109/JIOT.2025.3621243}
+}</pre>
+              </div>
+            </div>
+          </article>
+          <article class="pub" id="cmos">
+            <a class="pub__fig" href="assets/pubs/cmos.webp" data-zoom data-caption="From the paper: block diagram of the proposed CIS (Fig. 1); circuit structure, timing diagrams and potential distributions (Fig. 2); the programmable ±3-bit 3×3 convolution circuits (Fig. 4)." aria-label="Enlarge the figure: Block diagram and circuits of the feature-extraction CMOS image sensor">
+              <img src="assets/pubs/cmos-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Block diagram and circuits of the feature-extraction CMOS image sensor">
+            </a>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://doi.org/10.1109/ICCCAS65806.2025.11102478" target="_blank" rel="noopener noreferrer">A <span class="nw">Feature-Extraction</span> CMOS Image Sensor: <span class="nw">Co-Design</span> of <span class="nw">On-Chip</span> Processing and Programmable <span class="nw">±3-Bit</span> <span class="nw">3×3</span> Convolution Circuits</a></h3>
+              <p class="pub__authors"><span class="nw">Yuchen Wang,</span> <span class="nw">Liang Shi,</span> <span class="nw">Junhao He,</span> <span class="nw"><span class="me">Hanwen Liu</span>,</span> <span class="nw">Yifeng Gong,</span> <span class="nw">Haitao Zhang,</span> <span class="nw">Leyuan Xu,</span> <span class="nw"><a href="https://sece.sysu.edu.cn/szll/js/rztx/1364565.htm" target="_blank" rel="noopener noreferrer">Jingjing Liu</a></span></p>
+              <div class="pub__meta">
+                <span class="venue">ICCCAS 2025</span>
+                <a class="chip" href="https://doi.org/10.1109/ICCCAS65806.2025.11102478" target="_blank" rel="noopener noreferrer">DOI</a>
+                <button class="chip" type="button" data-bib="bib-cmos" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-cmos" hidden>
+                <button class="bib__copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre>@inproceedings{wang2025cmos,
+  title     = {A Feature-Extraction {CMOS} Image Sensor: Co-Design of On-Chip Processing and Programmable $\pm$3-Bit 3$\times$3 Convolution Circuits},
+  author    = {Wang, Yuchen and Shi, Liang and He, Junhao and Liu, Hanwen and Gong, Yifeng and Zhang, Haitao and Xu, Leyuan and Liu, Jingjing},
+  booktitle = {2025 IEEE 14th International Conference on Communications, Circuits and Systems (ICCCAS)},
+  pages     = {221--225},
+  year      = {2025},
+  doi       = {10.1109/ICCCAS65806.2025.11102478}
+}</pre>
+              </div>
+            </div>
+          </article>
+          <article class="pub" id="microwave">
+            <a class="pub__fig" href="assets/pubs/microwave.webp" data-zoom data-caption="From the paper: imaging results for two impurities (Fig. 8) and three impurities (Fig. 9)." aria-label="Enlarge the figure: Imaging results for two and three impurities">
+              <img src="assets/pubs/microwave-thumb.webp" width="800" height="466" loading="lazy" decoding="async" alt="Imaging results for two and three impurities">
+            </a>
+            <div class="pub__body">
+              <h3 class="pub__title"><a href="https://doi.org/10.1109/ICPICS62053.2024.10797112" target="_blank" rel="noopener noreferrer">A <span class="nw">Non-Invasive</span> Microwave Impurities Detection System Based on Supervised Descent Method</a></h3>
+              <p class="pub__authors"><span class="nw"><span class="me">Hanwen Liu</span><sup>*</sup>,</span> <span class="nw">Xichen He<sup>*</sup>,</span> <span class="nw">Ni Yang<sup>*</sup></span></p>
+              <div class="pub__meta">
+                <span class="venue">ICPICS 2024</span>
+                <a class="chip" href="https://doi.org/10.1109/ICPICS62053.2024.10797112" target="_blank" rel="noopener noreferrer">DOI</a>
+                <button class="chip" type="button" data-bib="bib-microwave" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="bib" id="bib-microwave" hidden>
+                <button class="bib__copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre>@inproceedings{liu2024microwave,
+  title     = {A Non-Invasive Microwave Impurities Detection System Based on Supervised Descent Method},
+  author    = {Liu, Hanwen and He, Xichen and Yang, Ni},
+  booktitle = {2024 IEEE 6th International Conference on Power, Intelligent Computing and Systems (ICPICS)},
+  pages     = {1088--1094},
+  year      = {2024},
+  doi       = {10.1109/ICPICS62053.2024.10797112}
+}</pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Experience</h2>
+        <div class="cards">
+          <article class="card card--org">
+            <span class="org org--nyu" aria-hidden="true"><img src="assets/logos/nyu.png" alt="" width="879" height="299" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3>Research Assistant, <span class="nw">NYU Shanghai</span></h3><span class="card__date">Oct 2025 – May 2026</span></div>
+              <p class="card__sub">Advised by <span class="nw"><a href="https://qiaoyu-tan.github.io" target="_blank" rel="noopener noreferrer">Prof. Qiaoyu Tan</a></span></p>
+              <p class="card__text"><span class="nw">Evaluate-then-grow</span> planning for deep research agents <span class="nw nw--soft"><span class="nw">(<a href="#dagent">DAGent</a>,</span> <span class="nw">NeurIPS 2026).</span></span></p>
+            </div>
+          </article>
+          <article class="card card--org">
+            <span class="org org--shlab" aria-hidden="true"><img src="assets/logos/shlab.webp" alt="" width="264" height="153" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3>Research Assistant, <span class="nw">Shanghai AI Laboratory</span></h3><span class="card__date">Nov 2024 – May 2025</span></div>
+              <p class="card__sub">Mentored by <span class="nw"><a href="https://scholar.google.com/citations?user=Kx912p0AAAAJ" target="_blank" rel="noopener noreferrer">Researcher Jiaxuan Lu</a></span></p>
+              <p class="card__text"><span class="nw">Multi-scale</span> spatiotemporal graph Mamba for EEG emotion recognition <span class="nw nw--soft"><span class="nw">(<a href="#msgm">MSGM</a>,</span> <span class="nw">Frontiers in Neuroscience).</span></span></p>
+            </div>
+          </article>
+          <article class="card card--org">
+            <span class="org org--ucla" aria-hidden="true"><img src="assets/logos/ucla.svg" alt="" width="133" height="43" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3>Research Assistant, UCLA</h3><span class="card__date">Sep 2024 – Apr 2025</span></div>
+              <p class="card__sub">Under the guidance of <span class="nw"><a href="https://www.ee.ucla.edu/danijela-cabric/" target="_blank" rel="noopener noreferrer">Prof. Danijela Čabrić</a></span>, <span class="nw"><a href="https://cores.ee.ucla.edu/?title=Main_Page" target="_blank" rel="noopener noreferrer">CORES Lab</a></span></p>
+              <p class="card__text">Hybrid <span class="nw">dual-mode</span> network for <span class="nw">closed- and open-set</span> RF fingerprint identification <span class="nw nw--soft"><span class="nw">(<a href="#hydra">HyDRA</a>,</span> <span class="nw nw--long">IEEE Internet of Things Journal).</span></span></p>
+            </div>
+          </article>
+          <article class="card card--org">
+            <span class="org org--sysu" aria-hidden="true"><img src="assets/logos/sysu.png" alt="" width="240" height="69" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3>Undergraduate Research, <span class="nw">Sun Yat-sen University</span></h3></div>
+              <p class="card__sub">Advised by <span class="nw"><a href="https://sece.sysu.edu.cn/szll/js/rztx/1364565.htm" target="_blank" rel="noopener noreferrer">Prof. Jingjing Liu</a></span>, <span class="nw"><a href="https://sysujjlab.github.io" target="_blank" rel="noopener noreferrer">JJ's Lab</a></span></p>
+              <p class="card__text">A <span class="nw">feature-extraction</span> CMOS image sensor with <span class="nw">on-chip</span> convolution <span class="nw nw--soft"><span class="nw">(<a href="#cmos">FE-CIS</a>,</span> <span class="nw">ICCCAS 2025).</span></span></p>
+              <p class="card__text">A <span class="nw">non-invasive</span> microwave impurity detection system based on the <span class="nw">supervised descent method</span> <span class="nw nw--soft"><span class="nw">(<a href="#microwave">MW-SDM</a>,</span> <span class="nw">ICPICS 2024).</span></span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Education</h2>
+        <div class="cards">
+          <article class="card card--org">
+            <span class="org org--nyu" aria-hidden="true"><img src="assets/logos/nyu.png" alt="" width="879" height="299" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3><span class="nw nw--long">Ph.D. in Computer Science,</span> <span class="nw">New York University</span></h3><span class="card__date">Sep 2026 – Present</span></div>
+              <p class="card__sub card__sub--parts"><span><span class="nw nw--long">Courant Institute of Mathematical Sciences</span></span><span class="sep" aria-hidden="true"> · </span><span>Advisor: <span class="nw"><a href="https://qiaoyu-tan.github.io" target="_blank" rel="noopener noreferrer">Prof. Qiaoyu Tan</a></span></span></p>
+            </div>
+          </article>
+          <article class="card card--org">
+            <span class="org org--sysu" aria-hidden="true"><img src="assets/logos/sysu.png" alt="" width="240" height="69" loading="lazy" decoding="async"></span>
+            <div class="card__body">
+              <div class="card__top"><h3>B.E. in <span class="nw">Electronic Information</span> <span class="nw">Science and Technology,</span> <span class="nw">Sun Yat-sen University</span></h3><span class="card__date">Sep 2022 – Jun 2026</span></div>
+              <p class="card__sub"><span class="nw">GPA 3.8 / 4.0</span></p>
+              <ul class="card__list" aria-label="Honors">
+                <li><span class="nw nw--long">Outstanding Undergraduate Thesis</span> <span class="nw">(Top 2%)</span></li>
+                <li><span class="nw nw--long">Outstanding Student Scholarship</span> &amp; <span class="nw nw--long">National Encouragement Scholarship,</span> <span class="nw">2022 – 2025</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="service" class="section">
+        <h2 class="section__title"><svg class="kira" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/></svg>Service</h2>
+        <ul class="list">
+          <li><span class="list__main">Conference reviewer</span><span class="list__meta">NeurIPS, ICML, KDD, ACL, CIKM</span></li>
+          <li><span class="list__main">Journal reviewer</span><span class="list__meta">IEEE TPAMI</span></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>Last updated: December 2026</p>
+    <p>Design based on <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer">PRISM</a></p>
+  </div>
+  <p class="footer__credit">Mascot: a community fan design of a whale-girl for DeepSeek, not an official DeepSeek character. Based on the character Mingyue by Bilibili user <a href="https://space.bilibili.com/4456176" target="_blank" rel="noopener noreferrer">Shangshan Wuxing</a>, maid version by Bilibili user <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">ZipZipPipe</a>; licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> <span class="nw">(non-commercial).</span> Animations from <a href="https://github.com/PC2005-cloud/dsh-pet" target="_blank" rel="noopener noreferrer">PC2005-cloud/dsh-pet</a>, cropped and re-encoded here under the same terms.</p>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/pet.js" defer></script>
+</body>
+</html>
